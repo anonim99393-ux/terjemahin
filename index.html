@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Terjemahin</title>
+<meta name="claude:search" content="Penerjemah teks dan foto yang bekerja langsung di browser. Ketik, tempel, atau jatuhkan gambar, pilih bahasa, dan hasilnya muncul di sebelahnya. Dua kolom besar, putih dan kuning. Mirip Google Translate, translator, terjemahan bahasa Indonesia, Inggris, Mandarin, Jepang, Korea.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#17130a,#f6f1e1);--soft:light-dark(#5f594b,#b5ad97);--line:light-dark(#dcd7ca,#3b382e);--out:light-dark(#ffd23f,#332b06);--outink:light-dark(#17130a,#ffe58a);--outsoft:light-dark(#4d3f08,#d3bb62);--act:light-dark(#1d3fd6,#9db0ff);--actink:light-dark(#fff,#10122a);--bad:light-dark(#a3170f,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,"Noto Sans",sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;padding:18px clamp(16px,3vw,40px)}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;color:var(--soft)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(70vh,640px);position:relative;border-top:1px solid var(--line)}
+section{display:flex;flex-direction:column;padding:16px clamp(16px,3vw,40px) 20px}
+#hasil{background:var(--out);color:var(--outink)}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+select,button{font:inherit;color:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+select{align-self:flex-start;max-width:calc(100% - 36px);background:transparent;border:0;padding:0 8px 0 0;font-size:20px;font-weight:700}
+option{color:light-dark(#17130a,#f6f1e1);background:light-dark(#fff,#15140f);font-size:16px}
+#hasil select{margin-inline-start:28px}
+#tukar{position:absolute;left:50%;top:14px;translate:-50%;width:48px;height:48px;border-radius:50%;border:0;background:var(--act);color:var(--actink);display:grid;place-items:center}
+textarea,#keluar{flex:1;width:100%;margin:12px 0;border:0;padding:0;background:transparent;color:inherit;font:inherit;font-size:clamp(20px,2vw,27px);line-height:1.4;overflow-wrap:anywhere}
+textarea{resize:none;outline:0;min-height:200px;field-sizing:content}
+textarea::placeholder{color:var(--soft);opacity:1}
+#keluar{white-space:pre-wrap;min-height:200px}
+#keluar.lama{opacity:.5}
+section:has(textarea:focus-visible){box-shadow:inset 0 0 0 3px var(--act)}
+:is(button,select,#keluar):focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.alat{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.alat button,#saran button,#contoh button{border:1px solid currentColor;background:transparent;padding:0 16px}
+.alat button:disabled{opacity:.4;cursor:default}
+.alat .utama{background:var(--outink);color:var(--out);border-color:var(--outink);font-weight:600}
+#jumlah{margin-inline-start:auto;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+#saran{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#contoh{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#contoh button{border-color:var(--line);text-align:start}
+#status{min-height:48px;margin-bottom:8px;color:var(--outsoft)}
+#status.gagal{color:var(--bad);font-weight:600}
+progress{display:block;width:100%;height:8px;margin-top:6px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--outink) 18%,transparent)}
+progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:var(--outink)}progress::-moz-progress-bar{background:var(--outink)}
+body.jatuh main{outline:4px dashed var(--act);outline-offset:-10px}
+footer{border-top:1px solid var(--line);padding:28px clamp(16px,3vw,40px) 36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,4vw,56px)}
+footer h2{margin:0 0 4px;font-size:18px;line-height:1.25}footer p{margin:0;color:var(--soft);max-width:60ch}
+.sumber{grid-column:1/-1;font-size:14px}footer a{color:var(--act)}
+@media(max-width:700px){main,footer{grid-template-columns:minmax(0,1fr)}main{min-height:0}textarea,#keluar{min-height:120px}#tukar{position:static;translate:none;margin:-24px 16px -24px auto;z-index:1}#hasil select{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<header><h1>Terjemahin</h1><p>Teks dan foto diproses di browser ini, tidak dikirim ke server.</p></header>
+<main>
+  <section id="sumber">
+    <label for="dari">Bahasa asal</label><select id="dari"></select>
+    <label for="teks">Teks yang mau diterjemahkan</label>
+    <textarea id="teks" placeholder="Ketik atau tempel teks, atau tempel screenshot di sini" spellcheck="false" autocomplete="off" autocorrect="off" writingsuggestions="false" data-gramm="false" data-lt-active="false" translate="no"></textarea>
+    <div id="contoh"></div>
+    <p id="saran" hidden><span></span><button type="button"></button></p>
+    <div class="alat"><button type="button" id="foto">Baca dari foto</button><input type="file" id="berkas" accept="image/*" hidden><button type="button" id="hapus" disabled>Hapus</button><span id="jumlah"></span></div>
+  </section>
+  <button type="button" id="tukar" aria-label="Tukar bahasa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></svg></button>
+  <section id="hasil">
+    <label for="ke">Bahasa tujuan</label><select id="ke"></select>
+    <div id="keluar" role="region" aria-label="Hasil terjemahan" tabindex="0" translate="no"></div>
+    <div id="status" role="status"><span></span><progress hidden></progress></div>
+    <div class="alat"><button type="button" id="salin" class="utama" disabled>Salin hasil</button><button type="button" id="baca" hidden>Bacakan</button></div>
+  </section>
+</main>
+<footer>
+  <div><h2>Yang tidak disimpan</h2><p>Teks, foto, dan hasil terjemahan hilang begitu tab ditutup. Tidak ada riwayat. Yang diingat hanya pilihan bahasa.</p></div>
+  <div><h2>Yang tetap bisa terlihat</h2><p>Di laptop kantor, admin bisa melihat alamat situs yang dibuka, dan aplikasi pemantau bisa merekam layar. Ikuti aturan kantor untuk dokumen rahasia.</p></div>
+  <div><h2>Seberapa akurat</h2><p>Cukup untuk memahami isi dan percakapan harian. Periksa lagi angka, nama, kontrak, dan urusan medis sebelum dipakai.</p></div>
+  <p class="sumber">Mesin: <a href="https://github.com/mozilla/translations" rel="noreferrer">Firefox Translations dan Bergamot</a> (MPL 2.0). Pembaca foto: <a href="https://github.com/naptha/tesseract.js" rel="noreferrer">Tesseract.js</a> (Apache 2.0).</p>
+</footer>
+<script src="model/daftar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
