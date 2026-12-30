@@ -1,9 +1,9 @@
 {
 const $ = id => document.getElementById(id);
-const BAHASA = { id: 'Indonesia', en: 'Inggris', zh: 'Mandarin', ja: 'Jepang', ko: 'Korea', ar: 'Arab', ms: 'Melayu', tl: 'Filipina (Tagalog)', th: 'Thailand', vi: 'Vietnam', hi: 'Hindi', es: 'Spanyol', fr: 'Prancis', de: 'Jerman', nl: 'Belanda', ru: 'Rusia', tr: 'Turki' };
+const BAHASA = { id: 'Indonesia', en: 'Inggris' };
 const ada = Object.keys(BAHASA).filter(b => b === 'en' || (MODEL[b + '-en'] && MODEL['en-' + b]));
-const OCR = { id: ['ind', 'eng'], en: ['eng'], ms: ['ind', 'eng'], zh: ['chi_sim'], ja: ['jpn'], ko: ['kor'] };
-const CONTOH = [['en', 'id', 'Could you send me the report before Friday?'], ['id', 'en', 'Bro lu udah makan belum? Gua laper banget nih.'], ['id', 'ja', 'Di mana stasiun terdekat?']].filter(c => ada.includes(c[0]) && ada.includes(c[1]));
+const OCR = { id: ['ind', 'eng'], en: ['eng'] };
+const CONTOH = [['en', 'id', 'Could you send me the report before Friday?'], ['id', 'en', 'Bro lu udah makan belum? Gua laper banget nih.']].filter(c => ada.includes(c[0]) && ada.includes(c[1]));
 const teks = $('teks'), keluar = $('keluar'), dari = $('dari'), ke = $('ke'), status = $('status'), bar = status.querySelector('progress');
 let pekerja, nomor = 0, jeda, tolak = '', ulang = 0, fotoKe = 0, ocr = null, ocrBahasa = '';
 

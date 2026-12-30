@@ -2,7 +2,7 @@
 
 Penerjemah teks dan foto yang bekerja langsung di browser. Teks dan foto tidak dikirim ke server.
 
-Bahasa: Indonesia, Inggris, Mandarin, Jepang, Korea, Arab, Melayu, Tagalog, Thailand, Vietnam.
+Bahasa: Indonesia dan Inggris, dua arah.
 
 ## Komponen pihak ketiga
 
